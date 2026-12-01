@@ -46,6 +46,7 @@
     zoxide
 
     blender
+    celluloid
 
     # C / systems programming
     man-pages

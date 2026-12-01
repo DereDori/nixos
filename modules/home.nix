@@ -18,7 +18,7 @@
 
       home.stateVersion = "26.05";
 
-      home.packages = with pkgs; [imv zathura];
+      home.packages = with pkgs; [imv zathura celluloid];
 
       home.sessionVariables = {
         EDITOR = "nvim";
@@ -69,6 +69,9 @@
             pdf = [
               {run = ''zathura "$@"''; orphan = true; for = "unix";}
             ];
+            video = [
+              {run = ''celluloid "$@"''; orphan = true; for = "unix";}
+            ];
           };
           open.rules = [
             {url = "*/"; use = "edit";}
@@ -77,6 +80,7 @@
             {mime = "application/x-shellscript"; use = "edit";}
             {mime = "image/*"; use = "image";}
             {mime = "application/pdf"; use = "pdf";}
+            {mime = "video/*"; use = "video";}
           ];
         };
       };
