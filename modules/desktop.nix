@@ -23,6 +23,7 @@
   environment.systemPackages = with pkgs; [
     ddcutil
     gnomeExtensions.brightness-control-using-ddcutil
+    gnomeExtensions.caffeine
   ];
 
   # Audio via PipeWire
@@ -47,6 +48,7 @@
           "org/gnome/shell" = {
             enabled-extensions = [
               pkgs.gnomeExtensions.brightness-control-using-ddcutil.extensionUuid
+              pkgs.gnomeExtensions.caffeine.extensionUuid
             ];
             favorite-apps = pkgs.lib.gvariant.mkEmptyArray pkgs.lib.gvariant.type.string;
           };
