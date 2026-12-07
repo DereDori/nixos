@@ -54,6 +54,8 @@
     clang-tools # clangd
     cargo
     gdb
+    gcc
+    gnumake
     claude-code
     python3
 
