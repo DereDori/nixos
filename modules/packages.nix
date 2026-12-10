@@ -44,6 +44,7 @@
     libreoffice-fresh
     fd
     zoxide
+    valgrind
 
     blender
     celluloid

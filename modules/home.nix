@@ -37,14 +37,7 @@
           recursive = true;
         };
 
-        # Selected Claude Code skills from mattpocock/skills.
-        ".claude/skills/grill-with-docs".source = "${mpSkills}/skills/engineering/grill-with-docs";
-        ".claude/skills/to-spec".source = "${mpSkills}/skills/engineering/to-spec";
-        ".claude/skills/implement-spec".source = "${mpSkills}/skills/engineering/implement-spec";
-        ".claude/skills/pr".source = "${mpSkills}/skills/engineering/pr";
-        ".claude/skills/retro".source = "${mpSkills}/skills/engineering/retro";
-        ".claude/skills/improve-codebase-architecture".source = "${mpSkills}/skills/engineering/improve-codebase-architecture";
-        ".claude/skills/teach".source = "${mpSkills}/skills/productivity/teach";
+        # Selected Claude Code skills.
       };
 
       # direnv + nix-direnv: entering a project folder with an .envrc
