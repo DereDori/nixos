@@ -64,7 +64,7 @@
 
     # Entertainment
     cava
-    reaper
+    ardour
     krita
     (ani-cli.overrideAttrs (old: {
         version = "master-a9d789f";
