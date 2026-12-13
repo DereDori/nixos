@@ -6,12 +6,16 @@
     extraSpecialArgs = {inherit username;};
 
     users.${username} = {pkgs, ...}: let
-      # Matt Pocock's Claude Code skills (github:mattpocock/skills), pinned.
-      # To pick up new/updated skills: bump the commit in the url and refetch
-      # the hash with `nix-prefetch-url --unpack <url>`.
-      mpSkills = builtins.fetchTarball {
-        url = "https://github.com/mattpocock/skills/archive/d65391149dbb5fe76478e76fa8d5122b2aa5a70e.tar.gz";
-        sha256 = "024pfnbw1cdyh8pf54hcynxgbb3lizc2ck172xvkmirshp57szwj";
+      # Claude Code skills, pinned. To pick up new/updated skills: bump the
+      # commit in the url and refetch the hash with
+      # `nix-prefetch-url --unpack <url>`.
+      superpowersSkills = builtins.fetchTarball {
+        url = "https://github.com/obra/superpowers/archive/522986dabe61efd8bee711a6ffe30df679cf6195.tar.gz";
+        sha256 = "08sx49im3bbz5hb0i9fpji7y8b1rrmpsml2m9zr65f9d2jbx035q";
+      };
+      impeccableSkill = builtins.fetchTarball {
+        url = "https://github.com/pbakaus/impeccable/archive/6a5c946804d4429fbc04662917b5f1d1cd276be9.tar.gz";
+        sha256 = "1j95b428l1lrs9c4b3dgvgcv1hkxdsra12ymn2id970vxcl9a050";
       };
     in {
       imports = [./obsidian-plugins.nix];
@@ -38,6 +42,22 @@
         };
 
         # Selected Claude Code skills.
+        ".claude/skills/brainstorming".source = "${superpowersSkills}/skills/brainstorming";
+        ".claude/skills/diagnosing-superpowers".source = "${superpowersSkills}/skills/diagnosing-superpowers";
+        ".claude/skills/dispatching-parallel-agents".source = "${superpowersSkills}/skills/dispatching-parallel-agents";
+        ".claude/skills/executing-plans".source = "${superpowersSkills}/skills/executing-plans";
+        ".claude/skills/finishing-a-development-branch".source = "${superpowersSkills}/skills/finishing-a-development-branch";
+        ".claude/skills/receiving-code-review".source = "${superpowersSkills}/skills/receiving-code-review";
+        ".claude/skills/requesting-code-review".source = "${superpowersSkills}/skills/requesting-code-review";
+        ".claude/skills/subagent-driven-development".source = "${superpowersSkills}/skills/subagent-driven-development";
+        ".claude/skills/systematic-debugging".source = "${superpowersSkills}/skills/systematic-debugging";
+        ".claude/skills/test-driven-development".source = "${superpowersSkills}/skills/test-driven-development";
+        ".claude/skills/using-git-worktrees".source = "${superpowersSkills}/skills/using-git-worktrees";
+        ".claude/skills/using-superpowers".source = "${superpowersSkills}/skills/using-superpowers";
+        ".claude/skills/verification-before-completion".source = "${superpowersSkills}/skills/verification-before-completion";
+        ".claude/skills/writing-plans".source = "${superpowersSkills}/skills/writing-plans";
+        ".claude/skills/writing-skills".source = "${superpowersSkills}/skills/writing-skills";
+        ".claude/skills/frontend-design".source = "${impeccableSkill}/plugin/skills/impeccable";
       };
 
       # direnv + nix-direnv: entering a project folder with an .envrc
