@@ -94,9 +94,9 @@
       systemd.user.sessionVariables = {
         LV2_PATH = profilePluginPath "lv2";
         LADSPA_PATH = profilePluginPath "ladspa";
-        VST_PATH = "${yabridgeVst2}:${profilePluginPath "vst"}:${homeDir}/MusicProjects/.vst";
-        LXVST_PATH = "${yabridgeVst2}:${profilePluginPath "vst"}:${homeDir}/MusicProjects/.vst";
-        VST3_PATH = "${yabridgeVst3}:${profilePluginPath "vst3"}:${homeDir}/MusicProjects/.vst3:${homeDir}/.vst3";
+        VST_PATH = "${yabridgeVst2}:${profilePluginPath "vst"}:${homeDir}/Music/.vst";
+        LXVST_PATH = "${yabridgeVst2}:${profilePluginPath "vst"}:${homeDir}/Music/.vst";
+        VST3_PATH = "${yabridgeVst3}:${profilePluginPath "vst3"}:${homeDir}/Music/.vst3";
         CLAP_PATH = "${yabridgeClap}:${profilePluginPath "clap"}:${homeDir}/.clap";
       };
 

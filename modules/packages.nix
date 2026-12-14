@@ -30,6 +30,7 @@
     tmux
     git
     qbittorrent
+    ffmpeg
 
     # Editor + CLI
     neovim
