@@ -26,7 +26,9 @@
     gnomeExtensions.caffeine
   ];
 
-  # Audio via PipeWire
+  # Audio via PipeWire. jack.enable exposes PipeWire's JACK interface so
+  # apps like REAPER can connect through it instead of a standalone JACK
+  # server (run REAPER with `pw-jack reaper` if it doesn't find it directly).
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -34,6 +36,17 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    jack.enable = true;
+
+    # Lower the quantum for lower-latency JACK/REAPER use. Can be checked/
+    # changed live with `pw-metadata -n settings`.
+    extraConfig.pipewire."92-low-latency" = {
+      "context.properties" = {
+        "default.clock.rate" = 48000;
+        "default.clock.quantum" = 128;
+        "default.clock.min-quantum" = 64;
+      };
+    };
   };
 
   # GNOME settings via dconf.

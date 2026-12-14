@@ -77,7 +77,7 @@
   users.users.${username} = {
     isNormalUser = true;
     description = username;
-    extraGroups = ["input" "uinput" "networkmanager" "wheel" "docker" "i2c"];
+    extraGroups = ["input" "uinput" "networkmanager" "wheel" "docker" "i2c" "audio"];
   };
 
   # System-wide git
