@@ -5,7 +5,12 @@
     useUserPackages = true;
     extraSpecialArgs = {inherit username;};
 
-    users.${username} = {pkgs, ...}: let
+    users.${username} = {
+      pkgs,
+      lib,
+      config,
+      ...
+    }: let
       # Claude Code skills, pinned. To pick up new/updated skills: bump the
       # commit in the url and refetch the hash with
       # `nix-prefetch-url --unpack <url>`.
@@ -17,17 +22,97 @@
         url = "https://github.com/pbakaus/impeccable/archive/6a5c946804d4429fbc04662917b5f1d1cd276be9.tar.gz";
         sha256 = "1j95b428l1lrs9c4b3dgvgcv1hkxdsra12ymn2id970vxcl9a050";
       };
+
+      # --- yabridge (Windows VST2/VST3/CLAP in REAPER via Wine) ---
+      homeDir = config.home.homeDirectory;
+
+      # useUserPackages = true means home.packages lands under
+      # /etc/profiles/per-user/<user>, NOT ~/.nix-profile. Search both
+      # (plus the system profile) so native Linux plugins are found no
+      # matter how they were installed.
+      userProfile = "/etc/profiles/per-user/${username}";
+      systemProfile = "/run/current-system/sw";
+      nixProfile = "${homeDir}/.nix-profile";
+      profilePluginPath = dir:
+        lib.concatStringsSep ":" [
+          "${userProfile}/lib/${dir}"
+          "${systemProfile}/lib/${dir}"
+          "${nixProfile}/lib/${dir}"
+        ];
+
+      # Where yabridge writes its Linux-side shim plugins after
+      # `yabridgectl sync`.
+      yabridgeVst2 = "${homeDir}/.vst/yabridge";
+      yabridgeVst3 = "${homeDir}/.vst3/yabridge";
+      yabridgeClap = "${homeDir}/.clap/yabridge";
+
+      # Default yabridgectl config: point it at the standard install
+      # locations Windows VST/VST3/CLAP installers use inside the Wine
+      # prefix created by `winecfg` (~/.wine). yabridgectl rewrites this
+      # file itself on `add`/`set`/`sync`, so this is only a seed (see
+      # home.activation.yabridgectlConfig below), not the live source of
+      # truth.
+      yabridgectlConfigSeed = pkgs.writeText "yabridgectl-config.toml" ''
+        plugin_dirs = [
+          "${homeDir}/.wine/drive_c/Program Files/Common Files/VST3",
+          "${homeDir}/.wine/drive_c/Program Files/Steinberg/VstPlugins",
+          "${homeDir}/.wine/drive_c/Program Files/Common Files/CLAP",
+        ]
+        vst2_location = "centralized"
+        no_verify = false
+        blacklist = []
+      '';
     in {
       imports = [./obsidian-plugins.nix];
 
       home.stateVersion = "26.05";
 
-      home.packages = with pkgs; [imv zathura celluloid];
+      home.packages = with pkgs; [
+        imv
+        zathura
+        celluloid
+
+        # yabridge: run Windows VST2/VST3/CLAP plugins in REAPER via Wine.
+        yabridge
+        yabridgectl
+        # The exact Wine build yabridge is patched against and tests with
+        # (its binaries hard-code this path) -- using a different Wine
+        # risks host/bridge version mismatches.
+        wineWow64Packages.yabridge
+      ];
 
       home.sessionVariables = {
         EDITOR = "nvim";
         VISUAL = "nvim";
       };
+
+      # Plugin search paths for audio hosts (REAPER has its own plugin-path
+      # setting in Preferences and ignores these, but other hosts/tools
+      # respect them). systemd.user.sessionVariables (rather than
+      # home.sessionVariables) so GUI-launched apps pick them up too --
+      # takes a logout/login or reboot to apply.
+      systemd.user.sessionVariables = {
+        LV2_PATH = profilePluginPath "lv2";
+        LADSPA_PATH = profilePluginPath "ladspa";
+        VST_PATH = "${yabridgeVst2}:${profilePluginPath "vst"}:${homeDir}/Music/.vst";
+        LXVST_PATH = "${yabridgeVst2}:${profilePluginPath "vst"}:${homeDir}/Music/.vst";
+        VST3_PATH = "${yabridgeVst3}:${profilePluginPath "vst3"}:${homeDir}/Music/.vst3";
+        CLAP_PATH = "${yabridgeClap}:${profilePluginPath "clap"}:${homeDir}/.clap";
+      };
+
+      # Seed yabridgectl's config.toml once. It can't be a normal
+      # home.file (-> read-only Nix store symlink): yabridgectl rewrites
+      # the whole file on `add`/`set`/`sync`, which would fail against a
+      # read-only symlink. Writing it only when absent means yabridgectl
+      # fully owns the file from then on; rebuilds never touch it again.
+      home.activation.yabridgectlConfig = lib.hm.dag.entryAfter ["writeBoundary"] ''
+        configFile="${homeDir}/.config/yabridgectl/config.toml"
+        if [[ ! -e "$configFile" ]]; then
+          run mkdir -p "$(dirname "$configFile")"
+          run cp ${yabridgectlConfigSeed} "$configFile"
+          run chmod u+w "$configFile"
+        fi
+      '';
 
       # Dotfiles. Paths are relative to THIS file (modules/), hence ../dotfiles.
       home.file = {
