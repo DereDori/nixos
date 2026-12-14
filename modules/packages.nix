@@ -65,6 +65,8 @@
     # Entertainment
     cava
     reaper
+    dragonfly-reverb
+    lsp-plugins
     krita
     (ani-cli.overrideAttrs (old: {
         version = "master-a9d789f";
