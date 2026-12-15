@@ -66,6 +66,7 @@
     # Entertainment
     cava
     reaper
+    spice
     dragonfly-reverb
     lsp-plugins
     krita
