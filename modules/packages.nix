@@ -69,6 +69,7 @@
     reaper
     spice
     dragonfly-reverb
+    helm
     lsp-plugins
     krita
     (ani-cli.overrideAttrs (old: {
