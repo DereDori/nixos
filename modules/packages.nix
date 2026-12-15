@@ -46,6 +46,7 @@
     fd
     zoxide
     valgrind
+    unzip
 
     blender
     celluloid
