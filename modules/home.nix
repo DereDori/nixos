@@ -179,6 +179,7 @@
             {mime = "image/*"; use = "image";}
             {mime = "application/pdf"; use = "pdf";}
             {mime = "video/*"; use = "video";}
+            {mime = "audio/*"; use = "video";}
           ];
         };
       };
