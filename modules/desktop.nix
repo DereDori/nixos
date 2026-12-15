@@ -38,12 +38,13 @@
     pulse.enable = true;
     jack.enable = true;
 
-    # Lower the quantum for lower-latency JACK/REAPER use. Can be checked/
-    # changed live with `pw-metadata -n settings`.
+    # Let the graph run at PipeWire's normal default quantum so overlapping
+    # desktop sounds don't glitch; min-quantum still lets JACK/REAPER pull
+    # the graph down to low latency on demand via `pw-jack`. Can be checked
+    # live with `pw-metadata -n settings`.
     extraConfig.pipewire."92-low-latency" = {
       "context.properties" = {
         "default.clock.rate" = 48000;
-        "default.clock.quantum" = 128;
         "default.clock.min-quantum" = 64;
       };
     };
