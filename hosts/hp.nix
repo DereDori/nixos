@@ -17,17 +17,21 @@
   # radio). Trade-off: PS/2 mode drops some high-res multitouch gestures.
   boot.kernelParams = ["psmouse.elantech_smbus=0"];
 
-  services.udev.extraRules = ''
-    # XP-Pen Artist 10 (2nd Gen) pen display (28bd:094d): its pen interface
-    # reports as a generic absolute "mouse" (no BTN_STYLUS/BTN_TOOL_PEN), so
-    # udev/libinput never classify it as a tablet or touchscreen, and Mutter
-    # has no per-output mapping to apply - its coordinate range gets stretched
-    # across the whole virtual desktop (eDP-1 0,0 1920x1080 + HDMI-1 1920,0
-    # 1920x1080 = 3840x1080), landing touches on the laptop screen instead of
-    # its own. Pin it to the right half (HDMI-1) via a calibration matrix.
-    # NOTE: hardcoded to the current monitor arrangement - if the physical
-    # layout or which output the tablet is plugged into changes, recompute
-    # this matrix (see xrandr output positions).
-    SUBSYSTEM=="input", ATTRS{idVendor}=="28bd", ATTRS{idProduct}=="094d", ENV{LIBINPUT_CALIBRATION_MATRIX}="0.5 0 0.5 0 1 0"
-  '';
+  # XP-Pen Artist 10 (2nd Gen) pen display: its touch digitizer (28bd:094d)
+  # enumerates as a plain libinput touchscreen with no output assigned, so
+  # Mutter defaulted to mapping it across the whole combined virtual desktop
+  # (eDP-1 + HDMI-1), landing touches on the laptop screen instead of the
+  # tablet's own. GNOME's per-device touchscreen-to-output mapping fixes this
+  # properly (unlike a udev LIBINPUT_CALIBRATION_MATRIX, which only shrinks
+  # the device's own coordinate range and still needs Mutter's own output
+  # mapping on top - stacking both double-shrinks the usable area). "UGD" /
+  # "CD100FH" / "0x20230914" are the XP-Pen panel's EDID vendor/product/serial
+  # for the monitor it's currently plugged into as HDMI-1 (via `xrandr`).
+  programs.dconf.profiles.user.databases = [
+    {
+      settings."org/gnome/desktop/peripherals/touchscreens/28bd:094d" = {
+        output = ["UGD" "CD100FH" "0x20230914"];
+      };
+    }
+  ];
 }
