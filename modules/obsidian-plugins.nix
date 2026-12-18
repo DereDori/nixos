@@ -53,13 +53,13 @@
 in {
   home.file =
     fetchPluginFiles {
-      id = "full-calendar-plus";
-      owner = "toto1384";
-      repo = "obsidian-full-calendar-fork";
-      tag = "0.13.1";
-      manifestSha256 = "0znv0k038x7r8iw4wgqblb09i9c4xbf51wlzv70rb6xv792gsq7g";
-      mainSha256 = "0vkhzi2d9424n8wdrcwbr5fq4yqa344pv6xv6s71q1y9qgwh34d5";
-      stylesSha256 = "1mj6gmqnvj65ppdmxsqc6bxj2rq7na2kx87x284f0mr4ppx24slj";
+      id = "obsidian-full-calendar";
+      owner = "davish";
+      repo = "obsidian-full-calendar";
+      tag = "0.10.7";
+      manifestSha256 = "1wdh7bnj8ika87jlkdkxm3v3zmk6p3k221184qbfcwgz5r5y8wqi";
+      mainSha256 = "1m8f66g8n4pbnkjxlz5d7byxfzgl6c00yib9vadg65ci6qsd4l3s";
+      stylesSha256 = "04rsrhqnnv208skpyzyb0fhg449d6rdiahzranadd0fi0pq2slrk";
     }
     // fetchPluginFiles {
       id = "remotely-save";
