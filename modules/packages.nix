@@ -53,6 +53,7 @@
 
     # C / systems programming
     man-pages
+    nodejs
     clang
     clang-tools # clangd
     cargo
