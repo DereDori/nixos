@@ -36,6 +36,7 @@
       "md.obsidian.Obsidian"
       "com.discordapp.Discord"
       "org.chromium.Chromium"
+      "app/org.signal.Signal/x86_64/stable"
       # Long form. Pinning a commit freezes the app (the update timer skips it);
       # list commits with `flatpak remote-info --log flathub <app-id>`.
       # { appId = "com.spotify.Client"; origin = "flathub"; commit = "<hash>"; }
