@@ -38,7 +38,6 @@
     ripgrep
     xclip
     tree-sitter
-    nodejs
     nil # nix language server
     busybox
     yazi
@@ -53,7 +52,6 @@
 
     # C / systems programming
     man-pages
-    nodejs
     clang
     clang-tools # clangd
     cargo
