@@ -14,6 +14,10 @@
   security.rtkit.enable = true;
   security.pam.services.hyprlock = {};
 
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+  services.blueman.enable = true;
+
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -95,10 +99,15 @@
         hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
         hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
         hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+
+        hl.on("hyprland.start", function()
+          hl.exec_cmd("nm-applet")
+          hl.exec_cmd("blueman-applet")
+        end)
       '';
     };
 
-    home.packages = with pkgs; [ grimblast wf-recorder ];
+    home.packages = with pkgs; [ grimblast wf-recorder networkmanagerapplet ];
 
     services.hyprpaper = {
       enable = true;
