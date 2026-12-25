@@ -167,12 +167,12 @@
         listener = [
           {
             timeout = 300;
-            on-timeout = "hyprctl dispatch dpms off";
-            on-resume = "hyprctl dispatch dpms on";
+            on-timeout = "loginctl lock-session";
           }
           {
             timeout = 600;
-            on-timeout = "loginctl lock-session";
+            on-timeout = "hyprctl dispatch dpms off";
+            on-resume = "hyprctl dispatch dpms on";
           }
         ];
       };
@@ -206,14 +206,21 @@
         };
       };
       style = ''
-        * { font-family: "Roboto", sans-serif; font-size: 12px; }
-        window#waybar { background-color: #0a0f10; }
-        #workspaces button { color: #5c8a90; padding: 6px 0; }
+        * {
+          font-family: "Roboto", sans-serif;
+          font-size: 12px;
+          border: none;
+          box-shadow: none;
+          outline: none;
+        }
+        window#waybar { background-color: #0a0f10; border: none; }
+        #workspaces button { color: #5c8a90; padding: 6px 0; border: none; }
         #workspaces button.active { color: #6b7aa0; }
         #workspaces button:hover { color: #7d9699; }
         #clock, #tray, #pulseaudio, #network, #battery, #backlight, #custom-swaync {
           color: #5c8a90;
           padding: 4px 0;
+          border: none;
         }
         #battery.warning:not(.charging) { color: #f09b00; }
         #battery.critical:not(.charging) { color: #ff0000; }
