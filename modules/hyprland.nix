@@ -19,4 +19,16 @@
     pulse.enable = true;
     jack.enable = true;
   };
+
+  home-manager.users.${username} = {pkgs, lib, ...}: {
+    wayland.windowManager.hyprland = {
+      enable = true;
+      systemd.enable = true;
+      configType = "lua";
+      settings = {};
+      extraConfig = ''
+        -- Hyprland desktop config for ${username}.
+      '';
+    };
+  };
 }
