@@ -138,5 +138,36 @@
         ];
       };
     };
+
+    programs.waybar = {
+      enable = true;
+      systemd.enable = true;
+      settings.mainBar = {
+        layer = "top";
+        position = "left";
+        width = 36;
+        modules-left = [ "hyprland/workspaces" ];
+        modules-center = [ "clock" "tray" ];
+        modules-right = [ "pulseaudio" "network" "battery" "backlight" "custom/swaync" ];
+        "custom/swaync" = {
+          exec = "swaync-client -swb";
+          on-click = "swaync-client -t -sw";
+          escape = true;
+        };
+      };
+      style = ''
+        * { font-family: "Roboto", sans-serif; font-size: 12px; }
+        window#waybar { background-color: #0a0f10; }
+        #workspaces button { color: #5c8a90; padding: 6px 0; }
+        #workspaces button.active { color: #6b7aa0; }
+        #workspaces button:hover { color: #7d9699; }
+        #clock, #tray, #pulseaudio, #network, #battery, #backlight, #custom-swaync {
+          color: #5c8a90;
+          padding: 4px 0;
+        }
+        #battery.warning:not(.charging) { color: #f09b00; }
+        #battery.critical:not(.charging) { color: #ff0000; }
+      '';
+    };
   };
 }
