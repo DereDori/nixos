@@ -54,9 +54,9 @@
   # Must pin #${flakeAttr} explicitly: without an attr, nixos-rebuild
   # defaults to the flake attribute matching this machine's hostname (e.g.
   # "hp"), not whichever nixosConfiguration is actually running (e.g.
-  # "hp-hyprland"). That silently rebuilt the GNOME desktop.nix config every
+  # "hp-hl"). That silently rebuilt the GNOME desktop.nix config every
   # night and set it as the next boot's default, undoing a manual
-  # `./rebuild.sh hp-hyprland` switch on the following reboot.
+  # `./rebuild.sh hp-hl` switch on the following reboot.
   system.autoUpgrade = {
     enable = true;
     flake = "github:deredori/nixos#${flakeAttr}";

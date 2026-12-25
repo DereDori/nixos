@@ -27,8 +27,8 @@
     # from ./hosts/<host>.nix), primary user, and desktop module (gnome or
     # hyprland). `./modules` is shared across every host and desktop choice.
     # `flakeAttr` is the nixosConfigurations key this build is registered
-    # under (e.g. "hp-hyprland") - distinct from `host`, which can be shared
-    # by multiple attrs (both "hp" and "hp-hyprland" use ./hosts/hp.nix).
+    # under (e.g. "hp-hl") - distinct from `host`, which can be shared
+    # by multiple attrs (both "hp" and "hp-hl" use ./hosts/hp.nix).
     # system.nix's autoUpgrade needs it to target the right attr instead of
     # nixos-rebuild's hostname-based default, which would always resolve to
     # the base host name and silently rebuild the wrong desktop module.
@@ -48,9 +48,9 @@
   in {
     nixosConfigurations = {
       hp = mkHost "hp" "hp" "thefool" ./modules/desktop.nix;
-      "hp-hyprland" = mkHost "hp-hyprland" "hp" "thefool" ./modules/hyprland.nix;
+      "hp-hl" = mkHost "hp-hl" "hp" "thefool" ./modules/hyprland.nix;
       pc = mkHost "pc" "pc" "thetower" ./modules/desktop.nix;
-      "pc-hyprland" = mkHost "pc-hyprland" "pc" "thetower" ./modules/hyprland.nix;
+      "pc-hl" = mkHost "pc-hl" "pc" "thetower" ./modules/hyprland.nix;
     };
 
     templates.default = self.templates.rust;

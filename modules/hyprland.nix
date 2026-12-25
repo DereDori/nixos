@@ -130,7 +130,12 @@
       '';
     };
 
-    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl wl-clip-persist];
+    # wl-clipboard (wl-paste/wl-copy) isn't pulled in by grimblast or
+    # wl-clip-persist on its own, but CLI tools that read pasted image data
+    # off the Wayland clipboard (e.g. Claude Code) shell out to wl-paste -
+    # without it they silently find nothing to paste, even though the
+    # screenshot file itself saved fine.
+    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl wl-clip-persist wl-clipboard];
 
     services.hyprpaper = {
       enable = true;
@@ -297,6 +302,8 @@
           color: @beige_bright;
           padding: 6px 4px;
           margin: 0;
+          min-width: 20px;
+          text-align: center;
           border-right: 2px solid @beige_accent;
         }
         #battery {
