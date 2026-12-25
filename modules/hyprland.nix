@@ -112,11 +112,17 @@
         hl.on("hyprland.start", function()
           hl.exec_cmd("nm-applet")
           hl.exec_cmd("blueman-applet")
+          -- wl-copy only serves a clipboard offer while its own process
+          -- lives; grimblast's copy exits right after the screenshot, so
+          -- without a persistent holder the clipboard goes empty almost
+          -- immediately. This re-owns whatever was last copied and keeps
+          -- serving it after the originating process is gone.
+          hl.exec_cmd("wl-clip-persist --clipboard regular")
         end)
       '';
     };
 
-    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl];
+    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl wl-clip-persist];
 
     services.hyprpaper = {
       enable = true;
