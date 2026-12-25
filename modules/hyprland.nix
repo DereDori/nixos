@@ -92,5 +92,15 @@
     };
 
     home.packages = with pkgs; [ grimblast wf-recorder ];
+
+    services.hyprpaper = {
+      enable = true;
+      settings = {
+        ipc = "off";
+        splash = false;
+        preload = [ "${../dotfiles/wallpaper.jpg}" ];
+        wallpaper = [ { monitor = ""; path = "${../dotfiles/wallpaper.jpg}"; } ];
+      };
+    };
   };
 }
