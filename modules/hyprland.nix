@@ -44,7 +44,7 @@
       extraConfig = ''
         -- Hyprland desktop config for ${username}.
 
-        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 0.75 })
+        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
 
         hl.config({
           general = {
@@ -272,10 +272,8 @@
           border-right: 2px solid @beige_accent;
         }
         #battery {
+          border-top: 2px solid @beige_accent;
           border-top-right-radius: 14px;
-        }
-        #custom-btop {
-          border-bottom: 2px solid @beige_accent;
         }
         #battery.warning:not(.charging) { color: #f09b00; }
         #battery.critical:not(.charging) { color: #ff0000; }
