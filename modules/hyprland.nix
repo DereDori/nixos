@@ -28,6 +28,32 @@
       settings = {};
       extraConfig = ''
         -- Hyprland desktop config for ${username}.
+
+        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+
+        hl.config({
+          general = {
+            gaps_in = 3,
+            gaps_out = 6,
+            border_size = 1,
+            col = {
+              active_border = "rgba(5c8a90ee)",
+              inactive_border = "rgba(12191aee)",
+            },
+            layout = "dwindle",
+          },
+          decoration = {
+            rounding = 4,
+            rounding_power = 2,
+          },
+          input = {
+            kb_layout = "us",
+            kb_options = "caps:escape",
+            touchpad = { natural_scroll = false },
+            touchdevice = { output = "desc:UGD CD100FH 0x20230914" },
+          },
+          dwindle = { preserve_split = true },
+        })
       '';
     };
   };
