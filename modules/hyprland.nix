@@ -12,6 +12,8 @@
   # so this is the only way Hyprland hosts get audio.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
+  security.pam.services.hyprlock = {};
+
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -100,6 +102,40 @@
         splash = false;
         preload = [ "${../dotfiles/wallpaper.jpg}" ];
         wallpaper = [ { monitor = ""; path = "${../dotfiles/wallpaper.jpg}"; } ];
+      };
+    };
+
+    programs.hyprlock = {
+      enable = true;
+      settings = {
+        general = { hide_cursor = true; ignore_empty_input = true; };
+        background = [ { path = "${../dotfiles/wallpaper.jpg}"; blur_passes = 2; blur_size = 6; } ];
+        input-field = [
+          {
+            size = "250, 50";
+            position = "0, -40";
+            monitor = "";
+            outer_color = "rgb(3f484a)";
+            inner_color = "rgb(12191a)";
+            font_color = "rgb(dee4e4)";
+            placeholder_text = "Password...";
+          }
+        ];
+      };
+    };
+
+    services.hypridle = {
+      enable = true;
+      settings = {
+        general = {
+          lock_cmd = "pidof hyprlock || hyprlock";
+          before_sleep_cmd = "loginctl lock-session";
+          after_sleep_cmd = "hyprctl dispatch dpms on";
+        };
+        listener = [
+          { timeout = 300; on-timeout = "hyprctl dispatch dpms off"; on-resume = "hyprctl dispatch dpms on"; }
+          { timeout = 600; on-timeout = "loginctl lock-session"; }
+        ];
       };
     };
   };
