@@ -82,7 +82,7 @@
         hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ghostty -e yazi"))
         hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("grimblast --notify copysave area"))
         hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(
-          "pidof wf-recorder && pkill -INT wf-recorder || wf-recorder -f ~/Videos/recording-$(date +%Y-%m-%d_%H-%M-%S).mp4"
+          "pidof wf-recorder && pkill -INT wf-recorder || (mkdir -p ~/Videos && wf-recorder -f ~/Videos/recording-$(date +%Y-%m-%d_%H-%M-%S).mp4)"
         ))
         hl.bind(mainMod .. " + B", hl.dsp.window.float({ action = "toggle" }))
         hl.bind(mainMod .. " + I", hl.dsp.workspace.toggle_special("magic"))
@@ -111,7 +111,7 @@
       '';
     };
 
-    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet];
+    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl];
 
     services.hyprpaper = {
       enable = true;
@@ -192,6 +192,17 @@
           exec = "swaync-client -swb";
           on-click = "swaync-client -t -sw";
           escape = true;
+          return-type = "json";
+          format = "{icon}";
+          format-icons = {
+            notification = "!";
+            none = "";
+            dnd-notification = "!";
+            dnd-none = "";
+            inhibited-notification = "!";
+            inhibited-none = "";
+          };
+          tooltip = false;
         };
       };
       style = ''
