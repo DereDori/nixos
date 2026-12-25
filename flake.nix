@@ -26,11 +26,18 @@
     # Builds one nixosConfiguration for a given host (hardware + identity,
     # from ./hosts/<host>.nix), primary user, and desktop module (gnome or
     # hyprland). `./modules` is shared across every host and desktop choice.
-    mkHost = host: username: desktopModule:
+    # `flakeAttr` is the nixosConfigurations key this build is registered
+    # under (e.g. "hp-hyprland") - distinct from `host`, which can be shared
+    # by multiple attrs (both "hp" and "hp-hyprland" use ./hosts/hp.nix).
+    # system.nix's autoUpgrade needs it to target the right attr instead of
+    # nixos-rebuild's hostname-based default, which would always resolve to
+    # the base host name and silently rebuild the wrong desktop module.
+    mkHost = flakeAttr: host: username: desktopModule:
       nixpkgs.lib.nixosSystem {
         inherit system;
-        # specialArgs makes `inputs` and `username` available to every module.
-        specialArgs = {inherit inputs username;};
+        # specialArgs makes `inputs`, `username`, and `flakeAttr` available
+        # to every module.
+        specialArgs = {inherit inputs username flakeAttr;};
         modules = [
           ./hosts/${host}.nix
           desktopModule
@@ -40,10 +47,10 @@
       };
   in {
     nixosConfigurations = {
-      hp = mkHost "hp" "thefool" ./modules/desktop.nix;
-      "hp-hyprland" = mkHost "hp" "thefool" ./modules/hyprland.nix;
-      pc = mkHost "pc" "thetower" ./modules/desktop.nix;
-      "pc-hyprland" = mkHost "pc" "thetower" ./modules/hyprland.nix;
+      hp = mkHost "hp" "hp" "thefool" ./modules/desktop.nix;
+      "hp-hyprland" = mkHost "hp-hyprland" "hp" "thefool" ./modules/hyprland.nix;
+      pc = mkHost "pc" "pc" "thetower" ./modules/desktop.nix;
+      "pc-hyprland" = mkHost "pc-hyprland" "pc" "thetower" ./modules/hyprland.nix;
     };
 
     templates.default = self.templates.rust;

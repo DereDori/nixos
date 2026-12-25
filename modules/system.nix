@@ -3,6 +3,7 @@
 {
   pkgs,
   username,
+  flakeAttr,
   ...
 }: {
   system.stateVersion = "26.05";
@@ -49,9 +50,16 @@
   # whatever is committed to main (and its flake.lock), catching up on the
   # next boot if the machine was off. To pull in new nixpkgs, run
   # `nix flake update` locally and push (or run ./rebuild.sh).
+  #
+  # Must pin #${flakeAttr} explicitly: without an attr, nixos-rebuild
+  # defaults to the flake attribute matching this machine's hostname (e.g.
+  # "hp"), not whichever nixosConfiguration is actually running (e.g.
+  # "hp-hyprland"). That silently rebuilt the GNOME desktop.nix config every
+  # night and set it as the next boot's default, undoing a manual
+  # `./rebuild.sh hp-hyprland` switch on the following reboot.
   system.autoUpgrade = {
     enable = true;
-    flake = "github:deredori/nixos";
+    flake = "github:deredori/nixos#${flakeAttr}";
     dates = "06:00";
     operation = "boot";
     persistent = true;
