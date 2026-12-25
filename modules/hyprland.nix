@@ -22,7 +22,12 @@
     jack.enable = true;
   };
 
-  home-manager.users.${username} = {pkgs, lib, ...}: {
+  home-manager.users.${username} = {
+    pkgs,
+    lib,
+    config,
+    ...
+  }: {
     wayland.windowManager.hyprland = {
       enable = true;
       systemd.enable = true;
@@ -167,6 +172,34 @@
         }
         #battery.warning:not(.charging) { color: #f09b00; }
         #battery.critical:not(.charging) { color: #ff0000; }
+      '';
+    };
+
+    programs.rofi = {
+      enable = true;
+      terminal = "${pkgs.ghostty}/bin/ghostty";
+      extraConfig = {
+        modi = "drun";
+        show-icons = true;
+      };
+      theme = let inherit (config.lib.formats.rasi) mkLiteral; in {
+        "*" = {
+          background-color = mkLiteral "#0a0f10";
+          text-color = mkLiteral "#5c8a90";
+          border-color = mkLiteral "#3f484a";
+        };
+      };
+    };
+
+    services.swaync = {
+      enable = true;
+      settings = {
+        positionX = "left";
+        control-center-margin-top = 6;
+      };
+      style = ''
+        .notification, .control-center { background: #0a0f10; color: #5c8a90; }
+        .notification-background { border: 1px solid #3f484a; }
       '';
     };
   };
