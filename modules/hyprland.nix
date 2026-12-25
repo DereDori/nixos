@@ -303,7 +303,6 @@
           padding: 6px 4px;
           margin: 0;
           min-width: 20px;
-          text-align: center;
           border-right: 2px solid @beige_accent;
         }
         #battery {
