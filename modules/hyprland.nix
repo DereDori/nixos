@@ -22,6 +22,14 @@
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
 
+  # powerOnBoot only tells bluetoothd to power the adapter on - it can't
+  # override a soft rfkill block. systemd-rfkill restores a saved
+  # blocked/unblocked state before bluetooth.service starts, so once the
+  # radio gets soft-blocked (e.g. a stray Fn-key toggle) it silently stays
+  # off on every subsequent boot even with powerOnBoot set. Force-unblock it
+  # before bluetoothd starts so this can't get stuck again.
+  systemd.services.bluetooth.serviceConfig.ExecStartPre = "${pkgs.util-linux}/bin/rfkill unblock bluetooth";
+
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -205,15 +213,16 @@
           tooltip-format = "{:%A, %d %B %Y}";
         };
         battery = {
-          format = "{icon} {capacity}%";
-          format-charging = " {capacity}%";
+          format = "{icon}";
+          format-charging = "";
           format-icons = ["" "" "" "" ""];
+          tooltip-format = "{capacity}%";
         };
         network = {
           interface = "wlp1s0";
-          format-wifi = " {signalStrength}%";
+          format-wifi = "";
           format-disconnected = "";
-          tooltip-format = "{ifname}: {ipaddr}";
+          tooltip-format = "{signalStrength}% - {ifname}: {ipaddr}";
           tooltip-format-disconnected = "disconnected";
           on-click = "ghostty -e nmtui";
         };
