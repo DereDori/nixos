@@ -44,7 +44,7 @@
       extraConfig = ''
         -- Hyprland desktop config for ${username}.
 
-        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 0.75 })
 
         hl.config({
           general = {
@@ -88,6 +88,7 @@
         hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(
           "pidof wf-recorder && pkill -INT wf-recorder || (mkdir -p ~/Videos && wf-recorder -f ~/Videos/recording-$(date +%Y-%m-%d_%H-%M-%S).mp4)"
         ))
+        hl.bind(mainMod .. " + SHIFT + BackSpace", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
         hl.bind(mainMod .. " + B", hl.dsp.window.float({ action = "toggle" }))
         hl.bind(mainMod .. " + I", hl.dsp.workspace.toggle_special("magic"))
         hl.bind(mainMod .. " + SHIFT + I", hl.dsp.window.move({ workspace = "special:magic" }))
@@ -214,6 +215,12 @@
         };
       };
       style = ''
+        @define-color beige_accent #c9b385;
+        @define-color beige_bright #e4d4ab;
+        @define-color beige_dim #9c8f74;
+        @define-color card_bg_a #1c1712;
+        @define-color card_bg_b #0a0806;
+
         * {
           font-family: "Roboto", sans-serif;
           font-size: 12px;
@@ -223,42 +230,52 @@
         }
         window#waybar { background: transparent; border: none; }
 
-        /* Top card: clock + workspaces fused into one angular black/red block,
-           floating over the wallpaper. The two share a border seam instead of
-           each having their own, so they read as a single panel. */
+        /* Top card: clock + workspaces fused into one block, pressed flush
+           into the screen's top-left corner. No border on the top/left
+           edges (they're already the screen edge) - only right and bottom,
+           which is where the card actually meets open wallpaper. */
         #clock {
-          background-image: linear-gradient(135deg, #1a0000, #060607);
-          color: #e0d9d9;
+          background-image: linear-gradient(135deg, @card_bg_a, @card_bg_b);
+          color: @beige_bright;
           font-weight: bold;
           font-size: 13px;
           padding: 10px 4px 8px 4px;
-          margin: 8px 4px 0 4px;
-          border: 2px solid #b3261e;
-          border-bottom: none;
-          border-radius: 2px 16px 0 0;
+          margin: 0;
+          border-right: 2px solid @beige_accent;
         }
         #workspaces {
-          background-image: linear-gradient(135deg, #1a0000, #060607);
-          margin: 0 4px 8px 4px;
-          border: 2px solid #b3261e;
-          border-top: none;
-          border-radius: 0 0 16px 2px;
+          background-image: linear-gradient(135deg, @card_bg_a, @card_bg_b);
+          margin: 0;
+          border-right: 2px solid @beige_accent;
+          border-bottom: 2px solid @beige_accent;
+          border-bottom-right-radius: 14px;
           padding: 2px 0;
         }
         #workspaces button {
-          color: #c98a85;
+          color: @beige_dim;
           padding: 2px 0;
           margin: 1px 4px;
           border: none;
         }
-        #workspaces button.active { color: #e0d9d9; }
-        #workspaces button:hover { color: #ff6b5e; }
+        #workspaces button.active { color: @beige_bright; }
+        #workspaces button:hover { color: @beige_accent; }
 
-        /* Bottom cluster: plain icons floating on the wallpaper, no card. */
+        /* Bottom card: battery/network/bluetooth/btop fused the same way,
+           pressed flush into the screen's bottom-left corner. Border only
+           on the right (and top, on the first module, since that's the
+           free corner facing the empty middle of the bar). */
         #battery, #network, #bluetooth, #custom-btop {
-          color: #5c8a90;
-          padding: 4px 0;
-          border: none;
+          background-image: linear-gradient(135deg, @card_bg_a, @card_bg_b);
+          color: @beige_bright;
+          padding: 6px 4px;
+          margin: 0;
+          border-right: 2px solid @beige_accent;
+        }
+        #battery {
+          border-top-right-radius: 14px;
+        }
+        #custom-btop {
+          border-bottom: 2px solid @beige_accent;
         }
         #battery.warning:not(.charging) { color: #f09b00; }
         #battery.critical:not(.charging) { color: #ff0000; }
