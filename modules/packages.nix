@@ -7,6 +7,9 @@
 }: {
   nixpkgs.config.allowUnfree = true;
 
+  # Nerd Font glyphs for Waybar's icon-based modules.
+  fonts.packages = [pkgs.nerd-fonts.jetbrains-mono];
+
   # nix-ld provides a standard dynamic linker so prebuilt binaries (e.g. the
   # tools Mason downloads for Neovim) run on NixOS. This is what makes the
   # LazyVim setup "just work" here.
@@ -47,6 +50,7 @@
     valgrind
     unzip
     btop
+    bluetuith
 
     blender
     celluloid

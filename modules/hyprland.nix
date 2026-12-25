@@ -198,17 +198,30 @@
           format = "{:%H\n%M}";
           tooltip-format = "{:%A, %d %B %Y}";
         };
+        battery = {
+          format = "{icon} {capacity}%";
+          format-charging = " {capacity}%";
+          format-icons = ["" "" "" "" ""];
+        };
+        network = {
+          interface = "wlp1s0";
+          format-wifi = " {signalStrength}%";
+          format-disconnected = "";
+          tooltip-format = "{ifname}: {ipaddr}";
+          tooltip-format-disconnected = "disconnected";
+          on-click = "ghostty -e nmtui";
+        };
         bluetooth = {
-          format = "{status}";
-          format-disabled = "off";
-          format-connected = "{num_connections}";
+          format = "";
+          format-disabled = "";
+          format-connected = " {num_connections}";
           tooltip-format = "{controller_alias}\n{controller_address}";
           tooltip-format-connected = "{controller_alias}\n{num_connections} connected\n{device_enumerate}";
           tooltip-format-enumerate-connected = "{device_alias}";
-          on-click = "blueman-manager";
+          on-click = "ghostty -e bluetuith";
         };
         "custom/btop" = {
-          format = "btop";
+          format = "";
           tooltip = true;
           tooltip-format = "Open btop";
           on-click = "ghostty -e btop";
@@ -218,11 +231,11 @@
         @define-color beige_accent #c9b385;
         @define-color beige_bright #e4d4ab;
         @define-color beige_dim #9c8f74;
-        @define-color card_bg_a #1c1712;
-        @define-color card_bg_b #0a0806;
+        @define-color card_bg_a rgba(28, 23, 18, 0.55);
+        @define-color card_bg_b rgba(10, 8, 6, 0.55);
 
         * {
-          font-family: "Roboto", sans-serif;
+          font-family: "Roboto", "JetBrainsMono Nerd Font", sans-serif;
           font-size: 12px;
           border: none;
           box-shadow: none;
