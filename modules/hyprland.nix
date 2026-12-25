@@ -210,6 +210,11 @@
         exclusive = false;
         position = "left";
         width = 44;
+        # Waybar's default inter-module gap (4px) isn't covered by any of our
+        # module backgrounds, so each gap let the transparent window show
+        # whatever was behind the bar - breaking the fused-card look and,
+        # depending on what's behind, looking like a stray misaligned mark.
+        spacing = 0;
         modules-left = ["clock" "hyprland/workspaces"];
         modules-center = [];
         modules-right = ["battery" "network" "bluetooth" "custom/btop"];
@@ -305,9 +310,25 @@
           min-width: 20px;
           border-right: 2px solid @beige_accent;
         }
+        /* Each Nerd Font glyph's ink sits at a different spot within its own
+           advance box (measured from an actual screenshot, not guessed) -
+           the bolt, wifi fan, and btop glyphs all draw right-of-centre by a
+           different amount, while the bluetooth glyph (a symmetric circle)
+           was already dead-centre. Padding is nudged left/right per glyph
+           to compensate; the left+right sum is intentionally not fixed. */
         #battery {
           border-top: 2px solid @beige_accent;
           border-top-right-radius: 14px;
+          padding-left: 2px;
+          padding-right: 6px;
+        }
+        #network {
+          padding-left: 1px;
+          padding-right: 7px;
+        }
+        #custom-btop {
+          padding-left: 3px;
+          padding-right: 5px;
         }
         #battery.warning:not(.charging) { color: #f09b00; }
         #battery.critical:not(.charging) { color: #ff0000; }
