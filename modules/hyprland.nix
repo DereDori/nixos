@@ -1,6 +1,10 @@
 # Hyprland desktop, display server, audio, and the full home-manager
 # desktop config (Waybar, rofi, swaync, hyprlock/hypridle, hyprpaper).
-{pkgs, username, ...}: {
+{
+  pkgs,
+  username,
+  ...
+}: {
   programs.hyprland.enable = true;
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
@@ -107,23 +111,37 @@
       '';
     };
 
-    home.packages = with pkgs; [ grimblast wf-recorder networkmanagerapplet ];
+    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet];
 
     services.hyprpaper = {
       enable = true;
       settings = {
         ipc = "off";
         splash = false;
-        preload = [ "${../dotfiles/wallpaper.jpg}" ];
-        wallpaper = [ { monitor = ""; path = "${../dotfiles/wallpaper.jpg}"; } ];
+        preload = ["${../dotfiles/wallpaper.jpg}"];
+        wallpaper = [
+          {
+            monitor = "";
+            path = "${../dotfiles/wallpaper.jpg}";
+          }
+        ];
       };
     };
 
     programs.hyprlock = {
       enable = true;
       settings = {
-        general = { hide_cursor = true; ignore_empty_input = true; };
-        background = [ { path = "${../dotfiles/wallpaper.jpg}"; blur_passes = 2; blur_size = 6; } ];
+        general = {
+          hide_cursor = true;
+          ignore_empty_input = true;
+        };
+        background = [
+          {
+            path = "${../dotfiles/wallpaper.jpg}";
+            blur_passes = 2;
+            blur_size = 6;
+          }
+        ];
         input-field = [
           {
             size = "250, 50";
@@ -147,8 +165,15 @@
           after_sleep_cmd = "hyprctl dispatch dpms on";
         };
         listener = [
-          { timeout = 300; on-timeout = "hyprctl dispatch dpms off"; on-resume = "hyprctl dispatch dpms on"; }
-          { timeout = 600; on-timeout = "loginctl lock-session"; }
+          {
+            timeout = 300;
+            on-timeout = "hyprctl dispatch dpms off";
+            on-resume = "hyprctl dispatch dpms on";
+          }
+          {
+            timeout = 600;
+            on-timeout = "loginctl lock-session";
+          }
         ];
       };
     };
@@ -160,9 +185,9 @@
         layer = "top";
         position = "left";
         width = 36;
-        modules-left = [ "hyprland/workspaces" ];
-        modules-center = [ "clock" "tray" ];
-        modules-right = [ "pulseaudio" "network" "battery" "backlight" "custom/swaync" ];
+        modules-left = ["hyprland/workspaces"];
+        modules-center = ["clock" "tray"];
+        modules-right = ["pulseaudio" "network" "battery" "backlight" "custom/swaync"];
         "custom/swaync" = {
           exec = "swaync-client -swb";
           on-click = "swaync-client -t -sw";
@@ -191,7 +216,9 @@
         modi = "drun";
         show-icons = true;
       };
-      theme = let inherit (config.lib.formats.rasi) mkLiteral; in {
+      theme = let
+        inherit (config.lib.formats.rasi) mkLiteral;
+      in {
         "*" = {
           background-color = mkLiteral "#0a0f10";
           text-color = mkLiteral "#5c8a90";
