@@ -77,9 +77,13 @@
         hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun"))
         hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("flatpak run app.zen_browser.zen"))
         hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("ghostty"))
+        hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(
+          "ghostty --fullscreen=true --command=\"tmux new-session \\; split-window -hbd -l 25%\""
+        ))
         hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("flatpak run md.obsidian.Obsidian"))
         hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("flatpak run com.discordapp.Discord"))
         hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("ghostty -e yazi"))
+        hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("ghostty --fullscreen=true -e yazi"))
         hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("grimblast --notify copysave area"))
         hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(
           "pidof wf-recorder && pkill -INT wf-recorder || (mkdir -p ~/Videos && wf-recorder -f ~/Videos/recording-$(date +%Y-%m-%d_%H-%M-%S).mp4)"
@@ -182,27 +186,31 @@
       enable = true;
       systemd.enable = true;
       settings.mainBar = {
-        layer = "top";
+        layer = "overlay";
+        exclusive = false;
         position = "left";
-        width = 36;
-        modules-left = ["hyprland/workspaces"];
-        modules-center = ["clock" "tray"];
-        modules-right = ["pulseaudio" "network" "battery" "backlight" "custom/swaync"];
-        "custom/swaync" = {
-          exec = "swaync-client -swb";
-          on-click = "swaync-client -t -sw";
-          escape = true;
-          return-type = "json";
-          format = "{icon}";
-          format-icons = {
-            notification = "!";
-            none = "";
-            dnd-notification = "!";
-            dnd-none = "";
-            inhibited-notification = "!";
-            inhibited-none = "";
-          };
-          tooltip = false;
+        width = 44;
+        modules-left = ["clock" "hyprland/workspaces"];
+        modules-center = [];
+        modules-right = ["battery" "network" "bluetooth" "custom/btop"];
+        clock = {
+          format = "{:%H\n%M}";
+          tooltip-format = "{:%A, %d %B %Y}";
+        };
+        bluetooth = {
+          format = "{status}";
+          format-disabled = "off";
+          format-connected = "{num_connections}";
+          tooltip-format = "{controller_alias}\n{controller_address}";
+          tooltip-format-connected = "{controller_alias}\n{num_connections} connected\n{device_enumerate}";
+          tooltip-format-enumerate-connected = "{device_alias}";
+          on-click = "blueman-manager";
+        };
+        "custom/btop" = {
+          format = "btop";
+          tooltip = true;
+          tooltip-format = "Open btop";
+          on-click = "ghostty -e btop";
         };
       };
       style = ''
@@ -213,11 +221,41 @@
           box-shadow: none;
           outline: none;
         }
-        window#waybar { background-color: #0a0f10; border: none; }
-        #workspaces button { color: #5c8a90; padding: 6px 0; border: none; }
-        #workspaces button.active { color: #6b7aa0; }
-        #workspaces button:hover { color: #7d9699; }
-        #clock, #tray, #pulseaudio, #network, #battery, #backlight, #custom-swaync {
+        window#waybar { background: transparent; border: none; }
+
+        /* Top card: clock + workspaces fused into one angular black/red block,
+           floating over the wallpaper. The two share a border seam instead of
+           each having their own, so they read as a single panel. */
+        #clock {
+          background-image: linear-gradient(135deg, #1a0000, #060607);
+          color: #e0d9d9;
+          font-weight: bold;
+          font-size: 13px;
+          padding: 10px 4px 8px 4px;
+          margin: 8px 4px 0 4px;
+          border: 2px solid #b3261e;
+          border-bottom: none;
+          border-radius: 2px 16px 0 0;
+        }
+        #workspaces {
+          background-image: linear-gradient(135deg, #1a0000, #060607);
+          margin: 0 4px 8px 4px;
+          border: 2px solid #b3261e;
+          border-top: none;
+          border-radius: 0 0 16px 2px;
+          padding: 2px 0;
+        }
+        #workspaces button {
+          color: #c98a85;
+          padding: 2px 0;
+          margin: 1px 4px;
+          border: none;
+        }
+        #workspaces button.active { color: #e0d9d9; }
+        #workspaces button:hover { color: #ff6b5e; }
+
+        /* Bottom cluster: plain icons floating on the wallpaper, no card. */
+        #battery, #network, #bluetooth, #custom-btop {
           color: #5c8a90;
           padding: 4px 0;
           border: none;

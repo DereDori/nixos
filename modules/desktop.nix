@@ -118,10 +118,10 @@
             command = "flatpak run app.zen_browser.zen";
             binding = "<Super>w";
           };
-          # Super+T -> Ghostty
+          # Super+T -> Ghostty, fullscreen with a tmux split
           "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
             name = "Ghostty";
-            command = "ghostty";
+            command = "ghostty --fullscreen=true --command=\"tmux new-session \\; split-window -hbd -l 25%\"";
             binding = "<Super>t";
           };
           # Super+R -> Obsidian

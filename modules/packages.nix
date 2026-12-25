@@ -46,6 +46,7 @@
     zoxide
     valgrind
     unzip
+    btop
 
     blender
     celluloid
