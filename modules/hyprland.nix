@@ -52,6 +52,12 @@
       extraConfig = ''
         -- Hyprland desktop config for ${username}.
 
+        -- home.pointerCursor only exports XCURSOR_THEME/XCURSOR_SIZE (it
+        -- doesn't know about this module's Lua configType), so hyprcursor
+        -- needs its own env vars set explicitly here.
+        hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Classic")
+        hl.env("HYPRCURSOR_SIZE", "24")
+
         hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
 
         hl.config({
@@ -136,6 +142,14 @@
     # without it they silently find nothing to paste, even though the
     # screenshot file itself saved fine.
     home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl wl-clip-persist wl-clipboard];
+
+    home.pointerCursor = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Classic";
+      size = 24;
+      gtk.enable = true;
+      x11.enable = true;
+    };
 
     services.hyprpaper = {
       enable = true;
