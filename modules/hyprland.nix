@@ -59,6 +59,10 @@
         hl.env("HYPRCURSOR_SIZE", "24")
 
         hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
+        -- Headless output for the Samsung tablet second screen (see
+        -- hyprland.start below, which creates it on every launch). Declared
+        -- ahead of time so the rule applies as soon as it exists.
+        hl.monitor({ output = "TABLET", mode = "1920x1080@60", position = "auto-right", scale = 1.0 })
 
         hl.config({
           general = {
@@ -127,6 +131,7 @@
         hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
         hl.on("hyprland.start", function()
+          hl.exec_cmd("hyprctl output create headless TABLET")
           hl.exec_cmd("nm-applet")
           hl.exec_cmd("blueman-applet")
           -- wl-copy only serves a clipboard offer while its own process

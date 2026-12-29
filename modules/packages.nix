@@ -27,6 +27,16 @@
   virtualisation.virtualbox.host.enable = true;
   users.extraGroups.vboxusers.members = [username];
 
+  # Lets the Samsung tablet act as a touch-capable second screen: Weylus
+  # streams the display to a browser on the tablet and injects its
+  # touch/pen input back as real input events via uinput.
+  programs.weylus = {
+    enable = true;
+    openFirewall = true;
+    users = [username];
+  };
+  hardware.uinput.enable = true;
+
   environment.systemPackages = with pkgs; [
     # Apps
     ghostty
@@ -77,13 +87,13 @@
     lsp-plugins
     krita
     (ani-cli.overrideAttrs (old: {
-        version = "master-a9d789f";
-        src = fetchFromGitHub {
-          owner = "pystardust";
-          repo = "ani-cli";
-          rev = "a9d789ffeabcecb3d0fe0e118ee20ec7cd33c398";
-          hash = "sha256-5oEI4qUG0SlKmuRDezt3zLdSsHoMpjhtAacXHREIzpA=";
-        };
+      version = "master-a9d789f";
+      src = fetchFromGitHub {
+        owner = "pystardust";
+        repo = "ani-cli";
+        rev = "a9d789ffeabcecb3d0fe0e118ee20ec7cd33c398";
+        hash = "sha256-5oEI4qUG0SlKmuRDezt3zLdSsHoMpjhtAacXHREIzpA=";
+      };
     }))
   ];
 }
