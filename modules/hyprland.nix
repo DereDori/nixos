@@ -140,6 +140,11 @@
           hl.exec_cmd("hyprctl output create headless TABLET")
           hl.exec_cmd("nm-applet")
           hl.exec_cmd("blueman-applet")
+          -- No compositor-independent polkit agent runs by default under
+          -- Hyprland, so any action needing polkit authorization (fprintd
+          -- self-enroll, GUI privilege escalation, etc.) is refused outright
+          -- instead of prompting.
+          hl.exec_cmd("hyprpolkitagent")
           -- wl-copy only serves a clipboard offer while its own process
           -- lives; grimblast's copy exits right after the screenshot, so
           -- without a persistent holder the clipboard goes empty almost
@@ -155,7 +160,7 @@
     # off the Wayland clipboard (e.g. Claude Code) shell out to wl-paste -
     # without it they silently find nothing to paste, even though the
     # screenshot file itself saved fine.
-    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl wl-clip-persist wl-clipboard];
+    home.packages = with pkgs; [grimblast wf-recorder networkmanagerapplet brightnessctl wl-clip-persist wl-clipboard hyprpolkitagent];
 
     home.pointerCursor = {
       package = pkgs.bibata-cursors;
