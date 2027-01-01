@@ -193,6 +193,17 @@
           hide_cursor = true;
           ignore_empty_input = true;
         };
+        # hyprlock won't even start a PAM attempt on an empty password field
+        # (ignore_empty_input above), so fingerprint-only unlock needs its
+        # own dedicated path instead of riding the password auth flow.
+        auth = {
+          fingerprint = {
+            enabled = true;
+            ready_message = "Scan fingerprint to unlock";
+            present_message = "Scanning...";
+            retry_delay = 250;
+          };
+        };
         background = [
           {
             path = "${../dotfiles/wallpaper.jpg}";
