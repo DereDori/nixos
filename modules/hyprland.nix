@@ -63,6 +63,12 @@
         -- hyprland.start below, which creates it on every launch). Declared
         -- ahead of time so the rule applies as soon as it exists.
         hl.monitor({ output = "TABLET", mode = "1920x1080@60", position = "auto-right", scale = 1.0 })
+        -- Without this, Hyprland auto-assigns TABLET the next free
+        -- workspace number (2, by monitor-creation order) as its default -
+        -- silently stealing one of the SUPER+1..5 slots below onto a
+        -- headless output nothing displays, so that hotkey looks dead.
+        -- Pin TABLET's default workspace outside that range instead.
+        hl.workspace_rule({ workspace = "6", monitor = "TABLET", default = true })
 
         hl.config({
           general = {

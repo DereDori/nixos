@@ -14,20 +14,6 @@
   # Printing
   services.printing.enable = true;
 
-  # Samsung tablet as a touch-capable second screen: GNOME's own RDP server
-  # (gnome-remote-desktop) has Mutter create a real virtual monitor sized to
-  # the connecting client and extends the session onto it, with genuine
-  # multi-touch via RDPEI - no dummy driver / Xorg hacks needed, and this
-  # only works on GNOME's Wayland session (the default here already).
-  # One-time manual setup after rebuild (credentials shouldn't live in this
-  # public repo):
-  #   grdctl rdp set-credentials <user> <password>
-  #   grdctl rdp enable
-  # Then connect from the tablet with an RDP client app, e.g. Microsoft
-  # Remote Desktop, pointed at this machine's LAN IP.
-  services.gnome.gnome-remote-desktop.enable = true;
-  networking.firewall.allowedTCPPorts = [3389];
-
   # External-monitor brightness over DDC/CI.
   # hardware.i2c.enable loads the i2c-dev module, installs udev rules, and
   # creates the `i2c` group (fbruggem is added to it in system.nix). ddcutil
