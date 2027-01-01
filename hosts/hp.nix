@@ -4,6 +4,12 @@
 
   networking.hostName = "hp";
 
+  # Fingerprint reader (06cb:00df, Synaptics FS7604) - natively supported by
+  # libfprint's built-in Synaptics driver. GDM and sudo pick up fprintAuth
+  # automatically once this is enabled (both default to services.fprintd.enable);
+  # same for hyprlock's PAM stub in modules/hyprland.nix.
+  services.fprintd.enable = true;
+
   boot.extraModprobeConfig = ''
     options snd-hda-intel model=17aa:2288
   '';
