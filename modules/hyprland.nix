@@ -143,8 +143,9 @@
           -- No compositor-independent polkit agent runs by default under
           -- Hyprland, so any action needing polkit authorization (fprintd
           -- self-enroll, GUI privilege escalation, etc.) is refused outright
-          -- instead of prompting.
-          hl.exec_cmd("hyprpolkitagent")
+          -- instead of prompting. Full path: the package only ships a
+          -- libexec/ binary, not bin/, so it's never on $PATH.
+          hl.exec_cmd("${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent")
           -- wl-copy only serves a clipboard offer while its own process
           -- lives; grimblast's copy exits right after the screenshot, so
           -- without a persistent holder the clipboard goes empty almost
