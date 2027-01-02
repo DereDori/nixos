@@ -43,7 +43,24 @@
     lib,
     config,
     ...
-  }: {
+  }: let
+    # hl.workspace_rule's `default = true` only sets TABLET's preferred
+    # workspace - it doesn't stop Hyprland from also grabbing the next free
+    # workspace number for TABLET the instant the headless output is created
+    # (observed stealing 2, then later 4, depending on what's already open on
+    # eDP-1 at that moment), silently landing one of the SUPER+1..5 slots on
+    # an output nothing displays. Read back whatever TABLET actually grabbed,
+    # hand it back to eDP-1, then force TABLET onto workspace 6.
+    tabletWorkspaceFixup = pkgs.writeShellScript "hypr-tablet-workspace-fixup" ''
+      stolen=$(hyprctl monitors | awk '/^Monitor TABLET/{f=1} f&&/active workspace/{print $3; exit}')
+      if [ -n "$stolen" ] && [ "$stolen" != "6" ]; then
+        hyprctl dispatch "hl.dsp.workspace.move({ workspace = \"$stolen\", monitor = \"eDP-1\" })"
+      fi
+      hyprctl dispatch "hl.dsp.focus({ monitor = \"TABLET\" })"
+      hyprctl dispatch "hl.dsp.focus({ workspace = 6 })"
+      hyprctl dispatch "hl.dsp.focus({ monitor = \"eDP-1\" })"
+    '';
+  in {
     wayland.windowManager.hyprland = {
       enable = true;
       systemd.enable = true;
@@ -121,6 +138,7 @@
         hl.bind(mainMod .. " + SHIFT + I", hl.dsp.window.move({ workspace = "special:magic" }))
         hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
         hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
+        hl.bind(mainMod .. " + O", hl.dsp.window.cycle_next())
 
         hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
         hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -143,6 +161,7 @@
 
         hl.on("hyprland.start", function()
           hl.exec_cmd("hyprctl output create headless TABLET")
+          hl.exec_cmd("${tabletWorkspaceFixup}")
           hl.exec_cmd("nm-applet")
           hl.exec_cmd("blueman-applet")
           -- No compositor-independent polkit agent runs by default under
