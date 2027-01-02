@@ -152,7 +152,8 @@
         hl.bind(mainMod .. " + SHIFT + I", hl.dsp.window.move({ workspace = "special:magic" }))
         hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
         hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
-        hl.bind(mainMod .. " + O", hl.dsp.window.cycle_next())
+        hl.bind(mainMod .. " + O", hl.dsp.layout("swapsplit"))
+        hl.bind(mainMod .. " + U", hl.dsp.window.cycle_next())
         hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("${bluelightToggle}"))
 
         hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
