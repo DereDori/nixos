@@ -60,6 +60,20 @@
       hyprctl dispatch "hl.dsp.focus({ workspace = 6 })"
       hyprctl dispatch "hl.dsp.focus({ monitor = \"eDP-1\" })"
     '';
+
+    # hyprsunset's IPC only exposes temperature/gamma/identity - there's no
+    # built-in toggle - so this tracks on/off state itself via a runtime
+    # file and flips between a warm filter and identity (no filter).
+    bluelightToggle = pkgs.writeShellScript "hypr-bluelight-toggle" ''
+      state="''${XDG_RUNTIME_DIR:-/tmp}/hypr-bluelight-on"
+      if [ -e "$state" ]; then
+        hyprctl hyprsunset identity
+        rm -f "$state"
+      else
+        hyprctl hyprsunset temperature 4000
+        touch "$state"
+      fi
+    '';
   in {
     wayland.windowManager.hyprland = {
       enable = true;
@@ -139,6 +153,7 @@
         hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
         hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
         hl.bind(mainMod .. " + O", hl.dsp.window.cycle_next())
+        hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("${bluelightToggle}"))
 
         hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
         hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -193,6 +208,11 @@
       size = 24;
       gtk.enable = true;
       x11.enable = true;
+    };
+
+    services.hyprsunset = {
+      enable = true;
+      extraArgs = ["--identity"];
     };
 
     services.hyprpaper = {
